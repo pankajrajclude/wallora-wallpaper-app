@@ -25,49 +25,7 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-1327116228460366~1720664254",
-         
-        }
-      ],
-      [
-        "expo-media-library",
-        {
-          "photosPermission": "Allow Wallora to save wallpapers to your photo library.",
-          "savePhotosPermission": "Allow Wallora to save wallpapers to your photo library."
-        }
-      ]
-    ],
-    "extra": {
-      "eas": {
-        {
-  "expo": {
-    "name": "Wallora",
-    "slug": "wallora-wallpaper-app",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "dark",
-    "scheme": "wallora",
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.wallora.wallpapers"
-    },
-    "android": {
-      "package": "com.wallora.wallpapers",
-      "adaptiveIcon": {
-        "backgroundColor": "#10111A"
-      },
-      "permissions": [
-        "READ_MEDIA_IMAGES",
-        "READ_MEDIA_VIDEO",
-        "WRITE_EXTERNAL_STORAGE"
-      ]
-    },
-    "plugins": [
-      [
-        "react-native-google-mobile-ads",
-        {
-          "androidAppId": "ca-app-pub-1327116228460366~1720664254",
-         
+          "androidAppId": "ca-app-pub-1327116228460366~1720664254"
         }
       ],
       [
@@ -85,7 +43,5 @@
     }
   }
 }
-      }
-    }
-  }
-}
+
+ 
