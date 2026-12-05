@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Wallora",
-    "slug": "wallora-wallpaper-app",
+    "slug": "pankaj-kumar",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -43,5 +43,3 @@
     }
   }
 }
-
- 
