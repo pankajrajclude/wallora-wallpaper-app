@@ -43,7 +43,8 @@ export default function App() {
   const [favorites, setFavorites] = useState([]);
   const [selected, setSelected] = useState(null);
   const [tab, setTab] = useState("Explore");
-  const [saving, setSaving] = useState(false);\n  const [interstitialReady, setInterstitialReady] = useState(false);\n  const [previewCloseCount, setPreviewCloseCount] = useState(0);
+  const [interstitialReady, setInterstitialReady] = useState(false);
+const [previewCloseCount, setPreviewCloseCount] = useState(0);
 
   useEffect(() => {
     mobileAds().initialize().catch(() => {});
