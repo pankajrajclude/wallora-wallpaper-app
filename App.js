@@ -1,4 +1,5 @@
-import React, { useMemo, useState, useEffect } from "react";
+ 
+ import React, { useMemo, useState, useEffect } from "react";
 import {
   View, Text, StyleSheet, FlatList, Image, TouchableOpacity, TextInput,
   Modal, StatusBar, SafeAreaView, ActivityIndicator, Alert, ScrollView,
@@ -13,8 +14,6 @@ const WIDTH = Dimensions.get("window").width;
 const GAP = 12;
 const CARD_WIDTH = (WIDTH - 40 - GAP) / 2;
 
-// Use images you own, have licensed, or are explicitly permitted to redistribute.
-// These sample Unsplash image URLs are for the starter/demo catalogue only.
 const WALLPAPERS = [
   {id:"1", title:"Alpine Morning", category:"Nature", image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85", color:"#4E6C78"},
   {id:"2", title:"Golden Horizon", category:"Nature", image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=85", color:"#9B7653"},
@@ -43,8 +42,9 @@ export default function App() {
   const [favorites, setFavorites] = useState([]);
   const [selected, setSelected] = useState(null);
   const [tab, setTab] = useState("Explore");
+  const [saving, setSaving] = useState(false);
   const [interstitialReady, setInterstitialReady] = useState(false);
-const [previewCloseCount, setPreviewCloseCount] = useState(0);
+  const [previewCloseCount, setPreviewCloseCount] = useState(0);
 
   useEffect(() => {
     mobileAds().initialize().catch(() => {});
@@ -64,7 +64,6 @@ const [previewCloseCount, setPreviewCloseCount] = useState(0);
     setSelected(null);
     const nextCount = previewCloseCount + 1;
     setPreviewCloseCount(nextCount);
-    // Show an interstitial only after every fourth preview, never on every tap.
     if (nextCount % 4 === 0 && interstitialReady) {
       setInterstitialReady(false);
       interstitial.show().catch(() => interstitial.load());
@@ -100,7 +99,11 @@ const [previewCloseCount, setPreviewCloseCount] = useState(0);
   };
 
   const renderWallpaper = ({item}) => (
-    <TouchableOpacity activeOpacity={0.88} style={styles.wallCard} onPress={() => setSelected(item)}>
+    <TouchableOpacity
+      activeOpacity={0.88}
+      style={[styles.wallCard, { backgroundColor: item.color || "#242635" }]}
+      onPress={() => setSelected(item)}
+    >
       <Image source={{uri:item.image}} style={styles.wallImage} resizeMode="cover" />
       <TouchableOpacity style={styles.heart} onPress={() => toggleFavorite(item.id)}>
         <Text style={styles.heartText}>{favorites.includes(item.id) ? "♥" : "♡"}</Text>
@@ -161,6 +164,9 @@ const [previewCloseCount, setPreviewCloseCount] = useState(0);
         columnWrapperStyle={{gap:GAP}}
         contentContainerStyle={styles.grid}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={6}
+        maxToRenderPerBatch={6}
+        windowSize={5}
         ListEmptyComponent={<View style={styles.empty}><Text style={styles.emptyTitle}>Nothing here yet</Text><Text style={styles.emptyText}>Try another search or save a favourite wallpaper.</Text></View>}
       />
 
