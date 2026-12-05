@@ -12,7 +12,19 @@
     },
     "android": {
       "package": "com.wallora.wallpapers",
+      "adaptiveIcon": {    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#10111A"
+    },
+    "android": {
+      "package": "com.wallora.wallpapers",
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#10111A"
+      },
+
         "backgroundColor": "#10111A"
       },
       "permissions": [
